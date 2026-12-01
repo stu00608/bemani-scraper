@@ -1,0 +1,7 @@
+out/
+data/*/chart-meta.json
+logs/
+*.log
+.DS_Store
+.env
+hooks/*.local.mjs

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>BEMANI Score Collector</title>
+  <style>
+    body { width: 320px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 14px; font-size: 13px; color: #111827; }
+    h1 { font-size: 15px; margin: 0 0 10px; }
+    .row { margin: 10px 0; }
+    label.inline { display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; }
+    input[type="text"], input[type="time"] { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; margin-top: 4px; }
+    button { width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+    button.primary { background: #2563eb; color: #fff; }
+    button.secondary { background: #f3f4f6; color: #111827; border: 1px solid #d1d5db; }
+    .status { font-family: ui-monospace, monospace; font-size: 11px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px; white-space: pre-wrap; max-height: 140px; overflow: auto; }
+    .hint { font-size: 11px; color: #6b7280; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h1>BEMANI Score Collector</h1>
+
+  <div class="row">
+    <div>本機接收端位址</div>
+    <input type="text" id="serverUrl" value="http://127.0.0.1:7573">
+  </div>
+
+  <div class="row">
+    <div>抓取機台</div>
+    <div id="games">
+      <label class="inline"><input type="checkbox" value="sdvx" checked> SDVX</label>
+      <label class="inline"><input type="checkbox" value="iidx" checked> IIDX</label>
+      <label class="inline"><input type="checkbox" value="popn" checked> pop'n</label>
+      <label class="inline"><input type="checkbox" value="jubeat" checked> jubeat</label>
+      <label class="inline"><input type="checkbox" value="ddr" checked> DDR</label>
+    </div>
+  </div>
+
+  <div class="row">
+    <label class="inline">
+      <input type="checkbox" id="autoDaily"> 每天自動抓取
+    </label>
+    <input type="time" id="dailyTime" value="12:30">
+    <div class="hint">避開日本時間 05:00 至 07:00 Konami 例行維護。</div>
+  </div>
+
+  <button class="primary" id="scrapeBtn">立即抓取成績</button>
+  <button class="secondary" id="loginBtn">開啟 e-amusement 登入頁</button>
+
+  <div class="row">
+    <div id="statusBox" class="status">Loading...</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-18T00:00:00+09:00",
+  "notes": "Versioned e-amusement URLs per cabinet. Update version_slug, hub, playdata_base, or paths when Konami releases a new cabinet version.",
+  "basic_course_deny": "このサービスはe-amusement ベーシックコースの加入が必要です",
+  "host": "https://p.eagate.573.jp",
+  "login_url": "https://p.eagate.573.jp/gate/p/login.html",
+  "games": {
+    "sdvx": {
+      "enabled": true,
+      "title": "SOUND VOLTEX ∇",
+      "version_label": "VII",
+      "version_slug": "vii",
+      "hub": "/game/sdvx/vii/",
+      "playdata_base": "/game/sdvx/vii/playdata/",
+      "paths": {
+        "index": "index.html",
+        "profile": "profile/index.html",
+        "download": "download/index.html",
+        "history": "history/index.html",
+        "musicdata": "musicdata/index.html",
+        "music_detail": "musicdata/data_detail.html?music_id={id}"
+      },
+      "pager": {
+        "musicdata": {
+          "param": "page",
+          "select_id": "search_page",
+          "value_is_zero_based": false
+        }
+      }
+    },
+    "iidx": {
+      "enabled": true,
+      "title": "beatmania IIDX 34 ZINRAI",
+      "version_label": "34",
+      "version_slug": "34",
+      "hub": "/game/2dx/34/",
+      "playdata_base": "/game/2dx/34/djdata/",
+      "paths": {
+        "status": "status.html",
+        "series": "music/series.html",
+        "music_info": "music/music_info.html?index={index}",
+        "score_download": "score_download.html",
+        "bingo": "../rival/bingo/index.html"
+      },
+      "series_post": {
+        "list_for_current_version": 33,
+        "play_style_sp": 0,
+        "play_style_dp": 1,
+        "s": 1,
+        "page_start": 1
+      },
+      "fetch": {
+        "styles": ["sp", "dp"],
+        "all_versions": true
+      }
+    },
+    "popn": {
+      "enabled": true,
+      "title": "pop'n music High☆Cheers!!",
+      "version_label": "29",
+      "version_slug": "popn29",
+      "hub": "/game/popn/popn29/",
+      "playdata_base": "/game/popn/popn29/playdata/",
+      "paths": {
+        "index": "index.html",
+        "mu_top": "mu_top.html",
+        "mu_lv": "mu_lv.html",
+        "mu_detail": "mu_detail.html?no={no}"
+      },
+      "pager": {
+        "mu_top": {
+          "param": "page",
+          "select_id": "s_page",
+          "value_is_zero_based": true
+        }
+      },
+      "fetch": {
+        "all_versions": true
+      }
+    },
+    "jubeat": {
+      "enabled": true,
+      "title": "jubeat beyond the Ave.",
+      "version_label": "beyond",
+      "version_slug": "beyond",
+      "hub": "/game/jubeat/beyond/",
+      "playdata_base": "/game/jubeat/beyond/playdata/",
+      "paths": {
+        "index": "index.html",
+        "music": "music.html",
+        "music_detail": "music_detail.html?mid={mid}"
+      },
+      "pager": {
+        "music": {
+          "param": "page",
+          "value_is_zero_based": false,
+          "start": 1
+        }
+      }
+    },
+    "ddr": {
+      "enabled": true,
+      "title": "DanceDanceRevolution WORLD",
+      "version_label": "ddrworld",
+      "version_slug": "ddrworld",
+      "hub": "/game/ddr/ddrworld/",
+      "playdata_base": "/game/ddr/ddrworld/playdata/",
+      "paths": {
+        "index": "index.html",
+        "dan_rank": "../eventdata/dan_rank_data.html",
+        "music_single": "music_data_single.html",
+        "music_double": "music_data_double.html",
+        "flare_single": "flare_data_single.html",
+        "flare_double": "flare_data_double.html",
+        "music_detail": "music_detail.html?index={index}&style={style}&difficulty={difficulty}"
+      },
+      "fetch": {
+        "styles": ["single", "double"]
+      }
+    },
+    "gitadora": {
+      "enabled": false,
+      "title": "GITADORA GALAXY WAVE DELTA",
+      "version_label": "galaxywave_delta",
+      "version_slug": "gitadora_galaxywave_delta",
+      "hub": "/game/gfdm/gitadora_galaxywave_delta/p/",
+      "playdata_base": "/game/gfdm/gitadora_galaxywave_delta/p/playdata/",
+      "paths": {
+        "profile": "profile.html",
+        "skill": "skill.html?gtype={gtype}&stype={stype}",
+        "music": "music.html?gtype={gtype}",
+        "music_detail": "music_detail.html?gtype={gtype}&sid={sid}&index={index}&cat={cat}&page={page}"
+      },
+      "notes": "Experimental stub; disabled by default."
+    }
+  }
+}

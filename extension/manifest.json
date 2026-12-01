@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "BEMANI Score Collector",
+  "version": "2.0.0",
+  "description": "Collects read-only BEMANI e-amusement score pages via your logged-in browser and saves them to local bemani-scraper.",
+  "permissions": ["alarms", "storage", "scripting", "tabs"],
+  "host_permissions": [
+    "https://p.eagate.573.jp/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "BEMANI Score Collector"
+  }
+}

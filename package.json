@@ -1,0 +1,17 @@
+{
+  "name": "bemani-scraper",
+  "version": "2.0.0",
+  "description": "Zero-dependency polite BEMANI e-amusement score collector via browser extension or bookmarklet.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs serve",
+    "serve": "node src/cli.mjs serve",
+    "scrape": "node src/cli.mjs collect",
+    "status": "node src/cli.mjs status",
+    "test": "node --test test/*.test.mjs"
+  }
+}

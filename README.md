@@ -1,6 +1,6 @@
 # bemani-scraper
 
-零外部相依的 BEMANI e-amusement 機台成績抓取工具。透過你平常已登入 KONAMI ID 的瀏覽器（Chrome 擴充功能或 Bookmarklet），安全讀取 **SOUND VOLTEX**、**beatmania IIDX**、**pop'n music**、**jubeat** 與 **DDR** 的遊玩資料，並在本地 `out/` 目錄存成結構化 JSON 快照。
+零外部相依的 BEMANI e-amusement 機台成績抓取工具。透過你平常已登入 KONAMI ID 的瀏覽器（Chrome 擴充功能或 Bookmarklet），安全讀取 **SOUND VOLTEX**、**beatmania IIDX**、**pop'n music**、**jubeat**、**DDR** 與 **GITADORA** 的遊玩資料，並在本地 `out/` 目錄存成結構化 JSON 快照。
 
 本工具不使用無頭瀏覽器或自動化帳號登入，不保存帳號密碼或 Cookie，也不包含任何反偵測或驗證碼繞過程式碼。
 
@@ -15,8 +15,7 @@
 | `popn` | pop'n music High☆Cheers!! (`popn29`) | `player_name`、`player_id`、`popn_class`、`play_count` | 樂曲成績、曲風、作曲者、獎牌與評價，並透過 `mu_lv.html` 補齊等級 | 同 Basic 路線（無額外 CSV） |
 | `jubeat` | jubeat beyond the Ave. (`beyond`) | `player_name`、`player_id`、`jubility` | BSC / ADV / EXT 分數與燈號，並增量抓取明細頁補齊 `level` 與 `music_rate` | 同 Basic 路線（無額外 CSV） |
 | `ddr` | DanceDanceRevolution WORLD (`ddrworld`) | `player_name`、`player_id`、`play_count`、`flare_skill`、`flare_skill_dp`、`dan_rank`、`dan_rank_dp` | SP / DP 成績、Flare Skill 對象曲（classic / white / gold）、段位認定，並增量補齊單曲等級與遊玩次數 | Basic 即支援上述全部內容 |
-
-`config/sites.json` 另包含預設停用（`"enabled": false`）的 `gitadora` 實驗性設定草稿。
+| `gitadora` | GITADORA GALAXY WAVE DELTA (`galaxywave_delta`) | `player_name`、`gf_skill`、`dm_skill` | 手動啟用後，GF／DM 各取 HOT、OTHER 前 25 首 Skill 對象曲，依達成率變動增量補齊分數、燈號與遊玩次數 | 同 Basic 路線（無額外 CSV） |
 
 ## 運作原理
 
@@ -122,7 +121,7 @@ out/
     latest.scores.json         # 最新一次完整成績陣列（含 profile 與 charts）
     snapshots/<timestamp>/     # 不可變歷史快照（raw/ 原始檔、scores.json、run.json）
 data/
-  <game>/chart-meta.json       # SDVX / pop'n / jubeat / DDR 譜面等級與明細增量快取
+  <game>/chart-meta.json       # SDVX / pop'n / jubeat / DDR / GITADORA 譜面等級與明細增量快取
 ```
 
 執行以下指令可隨時檢查本機接收端與最近一次抓取狀態：
@@ -144,7 +143,7 @@ npm run status
 
 | 參數 | 說明 |
 | :--- | :--- |
-| `--only sdvx,iidx,...` | 只抓取指定機台（可用值：`sdvx`、`iidx`、`popn`、`jubeat`、`ddr`） |
+| `--only sdvx,iidx,...` | 只抓取指定機台（可用值：`sdvx`、`iidx`、`popn`、`jubeat`、`ddr`、`gitadora`） |
 | `--skip popn,...` | 跳過指定機台 |
 | `--no-premium` | 即使帳號有 `eaPREMIUM`，仍強制使用 Basic HTML 路線 |
 | `--skip-meta` | 跳過譜面明細與等級的增量補齊 |
